@@ -1,0 +1,22 @@
+{
+  "brand": "Student Deals Peer",
+  "networks": [{
+    "name": "student_deals",
+    "front_man": "student_deals_agent",
+    "hocon": "./student_deals.network.json",
+    "description": "Student discounts and free tiers for dev tools, cloud credits and learning platforms.",
+    "tags": ["agentified-website", "student", "deals"],
+    "sample_queries": ["What can a student get for free?", "Student cloud credits?", "Can you book me a flight?"]
+  }],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Local agents and page-local actions only." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "student_deals", "front_man": "student_deals_agent", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#1e3a8a" },
+  "linking": { "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "student_deals", "front_man": "student_deals_agent", "aliases": ["student_deals"], "url": "student_deals" }],
+    "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_deal_state","search_deals","renewal_warnings"] }
+}

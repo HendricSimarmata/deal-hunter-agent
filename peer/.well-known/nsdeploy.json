@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "student_deals",
+      "front_man": "student_deals_agent",
+      "aliases": [
+        "student_deals"
+      ],
+      "url": "student_deals"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

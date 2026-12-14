@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "deal_hunter",
+      "front_man": "deal_hunter",
+      "aliases": [
+        "deal_hunter"
+      ],
+      "url": "deal_hunter"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

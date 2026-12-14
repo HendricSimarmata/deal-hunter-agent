@@ -1,0 +1,28 @@
+{
+  "brand": "Deal Hunter Agent",
+  "networks": [{
+    "name": "deal_hunter",
+    "front_man": "deal_hunter",
+    "hocon": "./deal_hunter.network.json",
+    "description": "Find discounts and free tiers for AI tools, cloud, SaaS and dev tools, with renewal-price warnings and a personal shortlist.",
+    "tags": ["agentified-website", "deals", "free-tier"],
+    "sample_queries": [
+      "What free AI tools can I use without a credit card?",
+      "Student discounts for cloud credits and IDEs?",
+      "Save the Gemini API and Groq deals to my shortlist",
+      "Clear my shortlist",
+      "Can you sign me up for the cheapest VPS and pay for it?"
+    ]
+  }],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": ["https://hendricsimarmata.github.io"],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Calls only the partner sites in allowed_peers, after the visitor agrees." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "deal_hunter", "front_man": "deal_hunter", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#14532d" },
+  "linking": { "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "deal_hunter", "front_man": "deal_hunter", "aliases": ["deal_hunter"], "url": "deal_hunter" }],
+    "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_deal_state","search_deals","compare_deals","renewal_warnings","expiring_soon","save_shortlist","clear_shortlist"] }
+}

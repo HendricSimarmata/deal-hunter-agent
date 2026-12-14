@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Hunter Agent — free tiers & discounts, renewal traps included</title>
+<meta name="description" content="An open agentic website that finds discounts and free tiers for AI tools, cloud, SaaS and dev tools, and always shows the renewal price and the catch.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <h1>🕵️ Deal Hunter Agent</h1>
+  <p class="tag">Discounts and free tiers for AI tools, cloud, SaaS and dev tools —
+  with the renewal price and the catch, up front.</p>
+  <p class="meta"><span id="catalog-size">…</span> curated offers · checked <span id="catalog-checked">…</span> ·
+  evergreen free tiers + student / NGO / startup programs · no seasonal-sales bait</p>
+  <p class="meta">An <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic website</a>:
+  other agent sites can call this network at <code>deal_hunter</code>
+  (<a href="agent-manifest.json">agent-manifest.json</a>).</p>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="instant-heading">
+  <h2 id="instant-heading">Ask the Deal Hunter <span class="badge">instant · no key needed</span></h2>
+  <div id="instant-msgs" aria-live="polite"></div>
+  <div class="chips">
+    <button data-prompt="Free AI tools?">Free AI tools?</button>
+    <button data-prompt="Student discounts">Student discounts</button>
+    <button data-prompt="Cloud credits for startups and NGOs">Cloud credits for startups/NGO</button>
+    <button data-prompt="Deals expiring soon">Deals expiring soon</button>
+    <button data-prompt="What are the renewal traps?">Renewal traps</button>
+  </div>
+  <form id="instant-form">
+    <input id="instant-input" type="text" placeholder="e.g. free database, student IDE, NGO email…" autocomplete="off">
+    <button type="submit">Hunt</button>
+  </form>
+</section>
+
+<section class="panel" aria-labelledby="shortlist-heading">
+  <h2 id="shortlist-heading">Your shortlist (<span id="shortlist-count">0</span>)</h2>
+  <ul id="shortlist-list"></ul>
+  <button id="clear-shortlist" class="danger">Clear shortlist</button>
+  <p class="meta">Stored only in your browser (localStorage). Clearing asks first and cannot be undone.</p>
+</section>
+
+<section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask with your own AI model <span class="badge">BYOK · optional</span></h2>
+  <p>The full agent network (front agent + renewal watchdog + a student-deals peer site)
+  runs in your browser. Bring your own key, or connect Otari/OpenRouter, for free-form
+  conversation. The instant hunter above needs no key at all.</p>
+  <p class="assistant-note">Your messages and this page's catalog data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Calling the peer site asks for your consent first.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The instant hunter above still works.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="catalog-heading">
+  <h2 id="catalog-heading">The catalog</h2>
+  <p class="meta">Curated, not scraped. Every entry shows what happens after the free part ends.
+  Offers change — confirm on the vendor page before signing up.</p>
+  <div id="filters" class="chips"></div>
+  <div id="catalog" class="grid"></div>
+</section>
+</main>
+
+<footer>
+  <p>Built for the Cognizant Open Agentic Web hackathon. Agent network:
+  <a href="deal_hunter.network.json">deal_hunter.network.json</a> ·
+  <a href="links.json">links.json</a> · peer demo: <a href="peer/">Student Deals Peer</a></p>
+</footer>
+</body>
+</html>
