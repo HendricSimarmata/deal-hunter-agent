@@ -3,7 +3,7 @@
 Deadline: **11 Jan 2027, 23:00 WIB**. Status 2026-12-14: site built and
 validated locally; repo + GitHub Pages deploy, own-voice video, and Devpost
 form still pending. Replace the two placeholders only with verified URLs:
-`[SITE_URL]`, `[YOUTUBE_URL]`.
+`https://hendricsimarmata.github.io/deal-hunter-agent/`, `[YOUTUBE_URL]`.
 
 ## Project name
 
@@ -57,7 +57,7 @@ agentify-website reference runtime, GitHub Pages.
 
 ## Judge testing steps
 
-1. Open [SITE_URL]. In "Ask the Deal Hunter", tap "Free AI tools?",
+1. Open https://hendricsimarmata.github.io/deal-hunter-agent/. In "Ask the Deal Hunter", tap "Free AI tools?",
    "Student discounts", "Cloud credits for startups/NGO" — answers come
    from the catalog with renewal prices and traps, no key needed.
 2. Shortlist two deals (☆), ask "compare my shortlist", then clear it and
@@ -71,7 +71,7 @@ agentify-website reference runtime, GitHub Pages.
 
 ## Links
 
-- Live site: [SITE_URL] (planned: https://hendricsimarmata.github.io/deal-hunter-agent/)
+- Live site: https://hendricsimarmata.github.io/deal-hunter-agent/
 - Demo video (under 2 min, presenter's own voice): [YOUTUBE_URL]
 - Repo: https://github.com/HendricSimarmata/deal-hunter-agent (to be created)
 
